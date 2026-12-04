@@ -22,6 +22,22 @@ const config: Config = {
       backgroundImage: {
         hero: "radial-gradient(120% 90% at 20% 0%, var(--red2), var(--red) 60%, #5c0c10)",
       },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        },
+        "marquee-vertical": {
+          from: { transform: "translateY(0)" },
+          to: { transform: "translateY(calc(-100% - var(--gap)))" },
+        },
+      },
+      animation: {
+        marquee: "marquee var(--duration) linear infinite",
+        "marquee-reverse": "marquee var(--duration) linear infinite reverse",
+        "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
+        "marquee-vertical-reverse": "marquee-vertical var(--duration) linear infinite reverse",
+      },
     },
   },
   plugins: [],

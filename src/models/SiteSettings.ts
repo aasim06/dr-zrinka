@@ -1,10 +1,8 @@
 import { COLLECTIONS, requireFirestoreDb } from "@/lib/firebase";
 import type { Firestore } from "firebase-admin/firestore";
+import type { InstitutionLogo } from "@/data/institutions";
 
-export type InstitutionLogo = {
-  name: string;
-  logoUrl: string;
-};
+export type { InstitutionLogo };
 
 export type SiteSettingsRecord = {
   institutionLogos: InstitutionLogo[];

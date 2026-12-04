@@ -5,15 +5,9 @@ import { PostRepo } from "@/models/Post";
 import { EventRepo } from "@/models/Event";
 import { journalPosts } from "@/data/journal";
 import { allEvents } from "@/data/events";
+import { DEFAULT_INSTITUTIONS } from "@/data/institutions";
 
-export const DEFAULT_INSTITUTIONS = [
-  { name: "Vesta Immobilien", logoUrl: "" },
-  { name: "Management-Institut Dr. A. Kitzmann", logoUrl: "" },
-  { name: "FOM Hochschule", logoUrl: "" },
-  { name: "Global Communication Experts", logoUrl: "" },
-  { name: "Europäische Zentralbank", logoUrl: "" },
-  { name: "Spalteholz Hotelkompetenz", logoUrl: "" },
-];
+export { DEFAULT_INSTITUTIONS };
 
 export const DEFAULT_KNOWLEDGE_BLOCKS = [
   {
