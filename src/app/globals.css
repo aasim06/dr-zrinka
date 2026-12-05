@@ -13,9 +13,17 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-paper font-sans text-base leading-[1.7] text-ink antialiased;
+    overscroll-behavior-y: contain;
+  }
+  a, button {
+    touch-action: manipulation;
   }
   h1, h2, h3, h4 { @apply font-serif font-medium leading-[1.1]; }
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -29,6 +37,11 @@
 @keyframes drawerSlideIn {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
+}
+
+@keyframes progressSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

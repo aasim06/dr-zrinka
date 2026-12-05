@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, MessageSquare, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { usePwa } from "@/components/providers/PwaProvider";
 import { getUiCopy } from "@/data/translations";
 import { localizePath } from "@/lib/i18n";
 
@@ -23,6 +24,7 @@ function hasBookingIntent(messages: ChatMessage[]): boolean {
 export function ExecutiveConcierge() {
   const pathname = usePathname();
   const { locale } = useLocale();
+  const { isOnline } = usePwa();
   const copy = getUiCopy(locale).concierge;
 
   const [open, setOpen] = useState(false);
@@ -62,7 +64,7 @@ export function ExecutiveConcierge() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/admin") || pathname === "/offline" || pathname === "/de/offline" || (!isOnline && !open)) {
     return null;
   }
 
@@ -117,16 +119,17 @@ export function ExecutiveConcierge() {
   const showBookingCta = messages.length > 0 && hasBookingIntent(messages);
 
   return (
-    <div className="fixed bottom-6 right-4 z-40 sm:right-6">
+    <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-40 sm:right-6 md:bottom-6">
       {!open ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label={copy.trigger}
-          className="inline-flex items-center gap-2.5 border border-gold/80 bg-ink px-5 py-3 text-xs font-medium tracking-[0.06em] text-paper shadow-[0_14px_36px_rgba(22,19,18,0.28)] transition-colors hover:border-gold hover:bg-[#231e1c]"
+          className="inline-flex items-center gap-2 border border-gold/80 bg-ink px-4 py-2.5 text-xs font-medium tracking-[0.06em] text-paper shadow-[0_14px_36px_rgba(22,19,18,0.28)] transition-colors hover:border-gold hover:bg-[#231e1c] sm:gap-2.5 sm:px-5 sm:py-3"
         >
           <MessageSquare className="h-3.5 w-3.5 text-gold" />
-          <span>{copy.trigger}</span>
+          <span className="sm:hidden">Concierge</span>
+          <span className="hidden sm:inline">{copy.trigger}</span>
         </button>
       ) : (
         <section

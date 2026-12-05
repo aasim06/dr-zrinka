@@ -1,12 +1,15 @@
 "use client";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { usePwa } from "@/components/providers/PwaProvider";
 import { getUiCopy } from "@/data/translations";
 import { localizePath } from "@/lib/i18n";
 
 export function Footer() {
   const { locale, setLocale } = useLocale();
+  const { canOfferInstall, triggerInstall } = usePwa();
   const copy = getUiCopy(locale);
 
   const cols: { href: string; label: string; external?: boolean }[][] = [
@@ -63,6 +66,16 @@ export function Footer() {
               </button>
             </div>
             <p className="mt-3 text-xs tracking-[0.08em] text-muted">{copy.nav.locations}</p>
+            {canOfferInstall && (
+              <button
+                type="button"
+                onClick={triggerInstall}
+                className="mt-4 inline-flex items-center gap-1.5 border border-line bg-white px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-ink uppercase transition-colors hover:border-gold hover:text-red"
+              >
+                <Download className="h-3.5 w-3.5 text-gold" />
+                <span>{copy.pwa.installLink}</span>
+              </button>
+            )}
           </div>
           {cols.map((c, i) => (
             <ul key={i} className="list-none p-0 text-[13px] leading-[2.3]">
@@ -83,7 +96,9 @@ export function Footer() {
           ))}
         </Container>
       </footer>
-      <div className="bg-red p-3.5 text-center text-xs text-[#f0dcda]">{copy.footer.copyright}</div>
+      <div className="bg-red px-3.5 pt-3.5 pb-[calc(76px+env(safe-area-inset-bottom))] text-center text-xs text-[#f0dcda] md:pb-3.5">
+        {copy.footer.copyright}
+      </div>
     </>
   );
 }

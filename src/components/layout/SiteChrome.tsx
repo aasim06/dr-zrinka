@@ -14,6 +14,16 @@ const Newsletter = dynamic(
   { ssr: false }
 );
 
+const TopStatusBanners = dynamic(
+  () => import("@/components/pwa/AppShellEnhancements").then((m) => m.TopStatusBanners),
+  { ssr: false }
+);
+
+const AppShellEnhancements = dynamic(
+  () => import("@/components/pwa/AppShellEnhancements").then((m) => m.AppShellEnhancements),
+  { ssr: false }
+);
+
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
@@ -24,11 +34,13 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <TopStatusBanners />
       <Navbar />
       <main>{children}</main>
       <Footer />
       <Newsletter />
       <ExecutiveConcierge />
+      <AppShellEnhancements />
     </>
   );
 }

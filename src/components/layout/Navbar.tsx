@@ -2,10 +2,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { usePwa } from "@/components/providers/PwaProvider";
 import { getUiCopy } from "@/data/translations";
 import { localizePath, stripLocalePrefix } from "@/lib/i18n";
 
@@ -23,6 +25,7 @@ export function Navbar() {
   const pathname = usePathname() || "/";
   const currentPath = stripLocalePrefix(pathname);
   const { locale, setLocale } = useLocale();
+  const { canOfferInstall, triggerInstall } = usePwa();
   const copy = getUiCopy(locale);
   const [open, setOpen] = useState(false);
 
@@ -51,6 +54,12 @@ export function Navbar() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onOpenNav = () => setOpen(true);
+    window.addEventListener("zrinka:open-nav", onOpenNav);
+    return () => window.removeEventListener("zrinka:open-nav", onOpenNav);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -111,7 +120,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-paper py-4 md:pb-4 md:pt-[22px] md:text-center">
+      <header className="sticky top-0 z-30 select-none border-b border-line bg-paper pb-4 pt-[max(1rem,env(safe-area-inset-top))] md:pb-4 md:pt-[22px] md:text-center">
         <Container className="relative flex items-center justify-between gap-4 px-5 md:block md:px-7">
           <Link
             href={localizePath("/", locale)}
@@ -270,6 +279,19 @@ export function Navbar() {
               >
                 {copy.nav.startConversation}
               </Button>
+              {canOfferInstall && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    triggerInstall();
+                  }}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-gold/80 bg-white px-4 py-2.5 text-xs font-medium tracking-[0.06em] text-ink transition-colors hover:border-gold hover:text-red"
+                >
+                  <Download className="h-3.5 w-3.5 text-gold" />
+                  <span>{copy.pwa.installLink}</span>
+                </button>
+              )}
               <p className="mt-4 text-center text-[11px] tracking-[0.1em] text-muted uppercase">
                 {copy.nav.locations}
               </p>
